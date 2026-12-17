@@ -37,6 +37,7 @@ import { LiftProgress } from "./LiftProgressScreen";
 import { NextSetSheet } from "./NextSetSheet";
 import { useNextSetReview } from "./useNextSetReview";
 import { nextSetHeadline } from "./nextSetAdvice";
+import { WarmupPlanner } from "./WarmupPlanner";
 import { SubstitutionSheet } from "./SubstitutionSheet";
 import { ExerciseThumbnail } from "./ExerciseThumbnail";
 import { giantProgress } from "./techniques";
@@ -1163,6 +1164,18 @@ export function SessionLogger({
                               </Button>
                             </div>
                           )}
+                        {sheet === "Warm Up" && (
+                          <WarmupPlanner
+                            entry={e}
+                            exercise={ex}
+                            unit={unit}
+                            history={history}
+                            onChange={(next) => {
+                              updateEntry(next);
+                              setSheet(null);
+                            }}
+                          />
+                        )}
                         <p className="caption">
                           Warm-up sets do not count toward working volume.
                         </p>
